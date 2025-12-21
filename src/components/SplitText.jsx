@@ -17,7 +17,8 @@ const SplitText = ({
   to = { opacity: 1, y: 0 },
   textAlign = "center",
   repeat = 0,
-  repeatDelay = 0.5,
+  repeatDelay = 0.5,  
+  color = "white",  
   onLetterAnimationComplete,
 }) => {
   const containerRef = useRef(null);
@@ -86,7 +87,8 @@ const SplitText = ({
       ref={containerRef}
       className={`split-text-container ${className}`}
       style={{
-        textAlign,
+        textAlign,        
+        color,        
         display: "inline-block",
       }}
     />

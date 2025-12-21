@@ -34,6 +34,7 @@ import TrueFocus from "../components/TrueFocus";
 // Pure view: receives interaction handlers & data via props from Presenter.
 function MenuView({
   user,
+  themeMode,
   onLogout,
   onStartGame,
   onResumeGame,
@@ -69,20 +70,13 @@ function MenuView({
         return `#${rank}`;
     }
   };
+
+  const isDark = themeMode === "dark";
+
   return (
     <Box sx={{ position: "relative", minHeight: "100vh" }}>
-      {/* Animated Background */}
-      <ColorBends
-        colors={["#420056ff", "#006cf0ff", "#6a00bbff"]}
-        rotation={30}
-        speed={0.3}
-        scale={1.2}
-        frequency={1.4}
-        warpStrength={1.2}
-        mouseInfluence={0.8}
-        parallax={0.6}
-        noise={0}
-        transparent={false}
+      {/* Animated Background with invert filter for light mode */}
+      <Box
         sx={{
           position: "fixed",
           top: 0,
@@ -90,8 +84,22 @@ function MenuView({
           width: "100vw",
           height: "100vh",
           zIndex: -1,
+          filter: isDark ? "none" : "invert(1)",
         }}
-      />
+      >
+        <ColorBends
+          colors={["#420056ff", "#006cf0ff", "#6a00bbff"]}
+          rotation={30}
+          speed={0.3}
+          scale={1.2}
+          frequency={1.4}
+          warpStrength={1.2}
+          mouseInfluence={0.8}
+          parallax={0.6}
+          noise={0}
+          transparent={false}
+        />
+      </Box>
 
       <Container maxWidth="lg" sx={{ py: 4, position: "relative", zIndex: 1 }}>
         <Stack spacing={4}>
@@ -126,9 +134,13 @@ function MenuView({
             <Box
               sx={{
                 p: 3,
-                bgcolor: "rgba(255, 255, 255, 0.1)",
+                bgcolor: isDark
+                  ? "rgba(255, 255, 255, 0.1)"
+                  : "rgba(255, 255, 255, 0.95)",
                 borderRadius: 2,
-                border: "1px solid rgba(255, 255, 255, 0.2)",
+                border: isDark
+                  ? "1px solid rgba(255, 255, 255, 0.2)"
+                  : "1px solid rgba(0, 0, 0, 0.2)",
                 flex: { xs: 1, md: 0.5 },
                 display: "flex",
                 flexDirection: "column",
@@ -232,7 +244,7 @@ function MenuView({
                   variant="h6"
                   sx={{
                     textAlign: "center",
-                    color: "rgba(255, 255, 255, 0.9)",
+                    color: "text.primary",
                     fontWeight: 600,
                   }}
                 >
@@ -242,6 +254,9 @@ function MenuView({
                 <Stack spacing={2} sx={{ width: "100%" }}>
                   <Box
                     sx={{
+                      bgcolor: isDark
+                        ? "rgba(255, 255, 255, 0.05)"
+                        : "rgba(0, 0, 0, 0.05)",
                       borderRadius: 1,
                     }}
                   >
@@ -260,11 +275,15 @@ function MenuView({
                     sx={{
                       p: !isDifficultyUnlocked("MEDIUM") ? 1.5 : 0,
                       bgcolor: !isDifficultyUnlocked("MEDIUM")
-                        ? "rgba(255, 255, 255, 0.05)"
+                        ? isDark
+                          ? "rgba(255, 255, 255, 0.05)"
+                          : "rgba(0, 0, 0, 0.05)"
                         : "transparent",
                       borderRadius: 1,
                       border: !isDifficultyUnlocked("MEDIUM")
-                        ? "1px solid rgba(255, 255, 255, 0.1)"
+                        ? isDark
+                          ? "1px solid rgba(255, 255, 255, 0.1)"
+                          : "1px solid rgba(0, 0, 0, 0.2)"
                         : "none",
                     }}
                   >
@@ -289,7 +308,9 @@ function MenuView({
                         sx={{
                           display: "block",
                           textAlign: "center",
-                          color: "rgba(255, 255, 255, 0.7)",
+                          color: isDark
+                            ? "rgba(255, 255, 255, 0.7)"
+                            : "rgba(0, 0, 0, 0.6)",
                           mt: 1,
                           fontStyle: "italic",
                           px: 1,
@@ -305,11 +326,15 @@ function MenuView({
                     sx={{
                       p: !isDifficultyUnlocked("HARD") ? 1.5 : 0,
                       bgcolor: !isDifficultyUnlocked("HARD")
-                        ? "rgba(255, 255, 255, 0.05)"
+                        ? isDark
+                          ? "rgba(255, 255, 255, 0.05)"
+                          : "rgba(0, 0, 0, 0.05)"
                         : "transparent",
                       borderRadius: 1,
                       border: !isDifficultyUnlocked("HARD")
-                        ? "1px solid rgba(255, 255, 255, 0.1)"
+                        ? isDark
+                          ? "1px solid rgba(255, 255, 255, 0.1)"
+                          : "1px solid rgba(0, 0, 0, 0.2)"
                         : "none",
                     }}
                   >
@@ -332,7 +357,9 @@ function MenuView({
                         sx={{
                           display: "block",
                           textAlign: "center",
-                          color: "rgba(255, 255, 255, 0.7)",
+                          color: isDark
+                            ? "rgba(255, 255, 255, 0.7)"
+                            : "rgba(0, 0, 0, 0.6)",
                           mt: 1,
                           fontStyle: "italic",
                           px: 1,
@@ -380,9 +407,13 @@ function MenuView({
               <Box
                 sx={{
                   p: 3,
-                  bgcolor: "rgba(255, 255, 255, 0.1)",
+                  bgcolor: isDark
+                    ? "rgba(255, 255, 255, 0.1)"
+                    : "rgba(255, 255, 255, 0.95)",
                   borderRadius: 2,
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  border: isDark
+                    ? "1px solid rgba(255, 255, 255, 0.2)"
+                    : "1px solid rgba(0, 0, 0, 0.2)",
                   mt: 2,
                 }}
               >
@@ -536,10 +567,13 @@ function MenuView({
             fullWidth
             PaperProps={{
               sx: {
-                bgcolor: "rgba(20, 20, 20, 0.9)",
-
+                bgcolor: isDark
+                  ? "rgba(20, 20, 20, 0.9)"
+                  : "rgba(255, 255, 255, 0.95)",
                 borderRadius: 2,
-                border: "1px solid rgba(255, 255, 255, 0.1)",
+                border: isDark
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : "1px solid rgba(0, 0, 0, 0.2)",
                 animation: openHowToPlay
                   ? "slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)"
                   : "slideOutDown 0.3s ease-in",
@@ -580,8 +614,10 @@ function MenuView({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                color: "white",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                color: isDark ? "white" : "text.primary",
+                borderBottom: isDark
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : "1px solid rgba(0, 0, 0, 0.1)",
                 animation: openHowToPlay
                   ? "fadeInDown 0.4s ease-out 0.05s both"
                   : "none",
@@ -602,7 +638,7 @@ function MenuView({
                 onClick={() => setOpenHowToPlay(false)}
                 sx={{
                   minWidth: "auto",
-                  color: "white",
+                  color: isDark ? "white" : "text.primary",
                   transition: "all 0.2s ease",
                   "&:hover": {
                     transform: "rotate(90deg) scale(1.1)",
@@ -615,7 +651,11 @@ function MenuView({
             <DialogContent>
               <Typography
                 variant="body2"
-                sx={{ lineHeight: 1.8, color: "white", mt: 2 }}
+                sx={{
+                  lineHeight: 1.8,
+                  color: isDark ? "white" : "text.primary",
+                  mt: 2,
+                }}
               >
                 We&apos;ll give you some biographical clues about a random
                 celebrity, and you&apos;ll guess who it is.&nbsp;
