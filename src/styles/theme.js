@@ -29,5 +29,4 @@ export const createAppTheme = (mode = "dark") => {
   });
 };
 
-// Default export for backward compatibility
 export default createAppTheme("dark");
