@@ -8,9 +8,9 @@
 - **State Manager**: Redux Toolkit (`src/app/store.js`) with combined reducers in `rootReducer.js`. All application state side effects (persistence) go through Redux middleware.
 - **Zero concern mixing**: Persistence → Application State (Redux) → Presenter/Container → View. Each layer is strictly separated.
 - Pattern: **Slice (state + pure reducers) → Async thunk (reads) → Middleware (writes/persistence) → View (pure UI)**.
-- Firebase (Auth + Firestore) initialized in `src/firebaseConfig.js`. All Firestore access is centralized in `src/app/models/` (`firestoreModel.js`, `leaderboardModel.js`, `gameProgressModel.js`, `userModel.js`). Auth supports email/password and opt-in guest (anonymous) sessions; the auth listener only forwards state (no automatic guest sign-in).
+- Firebase (Auth + Firestore) initialized in `src/firebaseConfig.js`. All Firestore access is centralized in `src/app/models/` (`leaderboardModel.js`, `gameProgressModel.js`, `userModel.js`). Auth supports email/password and opt-in guest (anonymous) sessions; the auth listener only forwards state (no automatic guest sign-in).
 - **Framework-independent Redux**: Use `connect()` for Redux mappings instead of custom hooks (`useSelector`, `useDispatch`).
-- **User-visible third-party components**: Material UI components count. Must have at least one in each major view.
+- **User-visible third-party components**: Material UI components count. Must have at least one in each major view. Additional animation components from [React Bits](https://reactbits.dev/): `SplitText` (GSAP), `TrueFocus` (Motion), `ElectricBorder`, `ColorBends` (Three.js).
 - Component hierarchy: `AppContainer.jsx` (Redux-connected via `connect()`, triggers side effects) wraps `AppPresenter.jsx` (routing + prop passing) which renders per-view Presenters (`HomePresenter.jsx`, `LoginPresenter.jsx`). Each Presenter composes props and manages view-specific UI state, and then renders a pure View (e.g., `HomeView.jsx`, `LoginView.jsx`).
   - **Save/Resume**: `gameProgressModel.js` stores sessions per user (including guests) at `users/{uid}/sessions/game` with `savedAt`; `gameSlice.loadSavedGame` thunk reads; persistence middleware writes after start/hint/guess and clears on game over.
 
@@ -29,7 +29,7 @@
 - Remote reads use `createAsyncThunk` (example: `fetchLeaderboard` in `gameSlice.js`).
 - Remote writes/persistence occur in `persistenceMiddleware.js` after actions mutate state (example: persisting `lastGameResult` summaries to Firestore, saving in-progress sessions, clearing saved state on game over).
 - Disable serializable check already configured (Firestore snapshots may include non-serializable data).
-- **Live updates (grade A+)**: Use `onSnapshot` subscriptions in `firestoreModel.js` to dispatch actions when remote data changes. Users running multiple app instances see the same data in real-time.
+- **Live updates (grade A+)**: Use `onSnapshot` subscriptions in model files (e.g., `leaderboardModel.js`) to dispatch actions when remote data changes. Users running multiple app instances see the same data in real-time.
   - **Auto-save triggers**: middleware saves current game state after `startNewGame`, `useHint`, and every `submitGuess`. It sets `hasSavedGame` true on success. When `lastGameResult.endedAt` appears, middleware clears the saved session and persists the result.
 
 ## 4. Firestore Usage Pattern (Grade A Requirements)
@@ -48,7 +48,7 @@
   - `saveCurrentGameState(userId, gameState)` - Saves in-progress run to `users/{uid}/sessions/game`
   - `loadSavedGameState(userId)` / `hasSavedGame(userId)` - Reads saved session snapshot
   - `clearSavedGameState(userId)` - Removes saved session (on completed runs)
-- **External APIs**: Centralize every integration inside dedicated model files (e.g., `mediaWikiModel.js`). Current Wikipedia usage relies solely on the lightweight summary endpoint for hints; add additional sources only when there is a clear UX requirement.
+- **External APIs**: Centralize every integration inside dedicated model files (e.g., `wikipediaModel.js`). Current Wikipedia usage relies solely on the MediaWiki REST API summary endpoint for hints; add additional sources only when there is a clear UX requirement.
 - **Collaborative features (grade A+)**: For shared state where user actions complement each other, handle conflicts via Firestore transactions or optimistic UI updates with rollback.
 
 ## 5. Adding a New Feature Slice (Example Steps)
@@ -108,7 +108,7 @@ User logs in → `HomeContainer` dispatches `loadSavedGame(userId)` to detect sa
 
 ### Wikipedia API Flow
 
-App mounts → `AppContainer` dispatches `fetchWikipediaPage` thunk → `getPageSummary` called in `mediaWikiModel.js` → Wikipedia REST API returns JSON summary data → state updates with `{ summary }` → presenters derive any hint text locally before passing it to the views.
+`GameContainer` dispatches `fetchWikipediaPage` thunk for current celebrity → `getPageSummary` called in `wikipediaModel.js` → MediaWiki REST API returns JSON summary data → state updates with `{ summary }` → presenters derive hint text locally (via `wikipediaUtils.js`) before passing to views.
 
 ## 10. Debugging & Tooling
 
