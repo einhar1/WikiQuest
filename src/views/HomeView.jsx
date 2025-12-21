@@ -275,11 +275,15 @@ function MenuView({
                     sx={{
                       p: !isDifficultyUnlocked("MEDIUM") ? 1.5 : 0,
                       bgcolor: !isDifficultyUnlocked("MEDIUM")
-                        ? "rgba(255, 255, 255, 0.05)"
+                        ? isDark
+                          ? "rgba(255, 255, 255, 0.05)"
+                          : "rgba(0, 0, 0, 0.05)"
                         : "transparent",
                       borderRadius: 1,
                       border: !isDifficultyUnlocked("MEDIUM")
-                        ? "1px solid rgba(255, 255, 255, 0.1)"
+                        ? isDark
+                          ? "1px solid rgba(255, 255, 255, 0.1)"
+                          : "1px solid rgba(0, 0, 0, 0.2)"
                         : "none",
                     }}
                   >
@@ -304,7 +308,9 @@ function MenuView({
                         sx={{
                           display: "block",
                           textAlign: "center",
-                          color: "rgba(255, 255, 255, 0.7)",
+                          color: isDark
+                            ? "rgba(255, 255, 255, 0.7)"
+                            : "rgba(0, 0, 0, 0.6)",
                           mt: 1,
                           fontStyle: "italic",
                           px: 1,
@@ -320,11 +326,15 @@ function MenuView({
                     sx={{
                       p: !isDifficultyUnlocked("HARD") ? 1.5 : 0,
                       bgcolor: !isDifficultyUnlocked("HARD")
-                        ? "rgba(255, 255, 255, 0.05)"
+                        ? isDark
+                          ? "rgba(255, 255, 255, 0.05)"
+                          : "rgba(0, 0, 0, 0.05)"
                         : "transparent",
                       borderRadius: 1,
                       border: !isDifficultyUnlocked("HARD")
-                        ? "1px solid rgba(255, 255, 255, 0.1)"
+                        ? isDark
+                          ? "1px solid rgba(255, 255, 255, 0.1)"
+                          : "1px solid rgba(0, 0, 0, 0.2)"
                         : "none",
                     }}
                   >
@@ -347,7 +357,9 @@ function MenuView({
                         sx={{
                           display: "block",
                           textAlign: "center",
-                          color: "rgba(255, 255, 255, 0.7)",
+                          color: isDark
+                            ? "rgba(255, 255, 255, 0.7)"
+                            : "rgba(0, 0, 0, 0.6)",
                           mt: 1,
                           fontStyle: "italic",
                           px: 1,
@@ -395,9 +407,13 @@ function MenuView({
               <Box
                 sx={{
                   p: 3,
-                  bgcolor: "rgba(255, 255, 255, 0.1)",
+                  bgcolor: isDark
+                    ? "rgba(255, 255, 255, 0.1)"
+                    : "rgba(255, 255, 255, 0.95)",
                   borderRadius: 2,
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  border: isDark
+                    ? "1px solid rgba(255, 255, 255, 0.2)"
+                    : "1px solid rgba(0, 0, 0, 0.2)",
                   mt: 2,
                 }}
               >
@@ -551,10 +567,13 @@ function MenuView({
             fullWidth
             PaperProps={{
               sx: {
-                bgcolor: "rgba(20, 20, 20, 0.9)",
-
+                bgcolor: isDark
+                  ? "rgba(20, 20, 20, 0.9)"
+                  : "rgba(255, 255, 255, 0.95)",
                 borderRadius: 2,
-                border: "1px solid rgba(255, 255, 255, 0.1)",
+                border: isDark
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : "1px solid rgba(0, 0, 0, 0.2)",
                 animation: openHowToPlay
                   ? "slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)"
                   : "slideOutDown 0.3s ease-in",
@@ -595,8 +614,10 @@ function MenuView({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                color: "white",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                color: isDark ? "white" : "text.primary",
+                borderBottom: isDark
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : "1px solid rgba(0, 0, 0, 0.1)",
                 animation: openHowToPlay
                   ? "fadeInDown 0.4s ease-out 0.05s both"
                   : "none",
@@ -617,7 +638,7 @@ function MenuView({
                 onClick={() => setOpenHowToPlay(false)}
                 sx={{
                   minWidth: "auto",
-                  color: "white",
+                  color: isDark ? "white" : "text.primary",
                   transition: "all 0.2s ease",
                   "&:hover": {
                     transform: "rotate(90deg) scale(1.1)",
@@ -630,7 +651,11 @@ function MenuView({
             <DialogContent>
               <Typography
                 variant="body2"
-                sx={{ lineHeight: 1.8, color: "white", mt: 2 }}
+                sx={{
+                  lineHeight: 1.8,
+                  color: isDark ? "white" : "text.primary",
+                  mt: 2,
+                }}
               >
                 We&apos;ll give you some biographical clues about a random
                 celebrity, and you&apos;ll guess who it is.&nbsp;
