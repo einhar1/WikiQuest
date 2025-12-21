@@ -87,7 +87,9 @@ const SplitText = ({
       ref={containerRef}
       className={`split-text-container ${className}`}
       style={{
-        textAlign,        color,        display: "inline-block",
+        textAlign,        
+        color,        
+        display: "inline-block",
       }}
     />
   );
