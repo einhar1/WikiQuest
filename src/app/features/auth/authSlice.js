@@ -27,7 +27,9 @@ export const changeDisplayName = createAsyncThunk(
         throw new Error("Display name is required");
       }
       if (trimmed.length > USERNAME_MAX_LENGTH) {
-        throw new Error(`Display name must be ${USERNAME_MAX_LENGTH} characters or less`);
+        throw new Error(
+          `Display name must be ${USERNAME_MAX_LENGTH} characters or less`,
+        );
       }
 
       const user = auth.currentUser;
@@ -104,7 +106,9 @@ export const registerUser = createAsyncThunk(
         throw new Error("Display name is required");
       }
       if (trimmedName.length > USERNAME_MAX_LENGTH) {
-        throw new Error(`Display name must be ${USERNAME_MAX_LENGTH} characters or less`);
+        throw new Error(
+          `Display name must be ${USERNAME_MAX_LENGTH} characters or less`,
+        );
       }
 
       userCredential = await createUserWithEmailAndPassword(
@@ -132,7 +136,10 @@ export const registerUser = createAsyncThunk(
         try {
           await deleteUser(userCredential.user);
         } catch (cleanupError) {
-          console.warn("Failed to clean up user after registration error", cleanupError);
+          console.warn(
+            "Failed to clean up user after registration error",
+            cleanupError,
+          );
         }
       }
       return rejectWithValue(error.message);
@@ -210,7 +217,9 @@ export const convertGuestToAccount = createAsyncThunk(
           throw new Error("Display name is required");
         }
         if (trimmedName.length > USERNAME_MAX_LENGTH) {
-          throw new Error(`Display name must be ${USERNAME_MAX_LENGTH} characters or less`);
+          throw new Error(
+            `Display name must be ${USERNAME_MAX_LENGTH} characters or less`,
+          );
         }
 
         // Reserve display name before linking to avoid assigning credentials if the name is taken

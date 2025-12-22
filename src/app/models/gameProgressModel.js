@@ -44,7 +44,7 @@ export async function updateUserStatsAfterGuess(userId, guessData) {
     const newScore = (currentGameStats.score || 0) + guessData.scoreDelta;
     const highestLevelReached = Math.max(
       existing.levelReached || 1,
-      guessData.level || 1
+      guessData.level || 1,
     );
 
     transaction.set(

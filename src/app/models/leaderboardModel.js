@@ -142,7 +142,7 @@ export async function saveGameResult(userId, summary = {}, userProfile = {}) {
       const safeQuestions = summary.totalQuestions || 0;
       const highestLevelReached = Math.max(
         existing.levelReached || 1,
-        summary.levelReached || 1
+        summary.levelReached || 1,
       );
 
       const totalScore = (existing.totalScore || 0) + safeScore;
@@ -225,7 +225,7 @@ export async function migrateAnonymousData(
     const totalScore = (authData.totalScore || 0) + (anonData.totalScore || 0);
     const highestLevelReached = Math.max(
       authData.levelReached || 1,
-      anonData.levelReached || 1
+      anonData.levelReached || 1,
     );
     const gamesPlayed =
       (authData.gamesPlayed || 0) + (anonData.gamesPlayed || 0);

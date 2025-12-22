@@ -30,7 +30,13 @@ const getRankColor = (rank) => {
 };
 
 // Presenter for LeaderboardView: manages leaderboard data and navigation
-function LeaderboardPresenter({ user, leaderboardData, loading, error, themeMode }) {
+function LeaderboardPresenter({
+  user,
+  leaderboardData,
+  loading,
+  error,
+  themeMode,
+}) {
   const navigate = useNavigate();
 
   const normalizedData = useMemo(() => {

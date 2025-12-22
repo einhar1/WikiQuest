@@ -9,11 +9,13 @@ const CardWrapper = memo(function CardWrapper({
 }) {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
-  
+
   const content = (
     <Box
       sx={{
-        bgcolor: isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.95)",
+        bgcolor: isDark
+          ? "rgba(255, 255, 255, 0.1)"
+          : "rgba(255, 255, 255, 0.95)",
         p: 3,
         height: "100%",
         display: "flex",

@@ -62,7 +62,9 @@ export async function claimDisplayName(userId, displayName) {
     if (snap.exists()) {
       const existing = snap.data();
       if (existing.userId && existing.userId !== userId) {
-        throw new Error("Display name is already taken. Please choose another one.");
+        throw new Error(
+          "Display name is already taken. Please choose another one.",
+        );
       }
     }
 

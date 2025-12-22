@@ -51,7 +51,7 @@ const persistenceMiddleware = (store) => (next) => (action) => {
     saveCurrentGameState(userId, serializeGameState(state.game)).catch(
       (err) => {
         console.warn("Failed to save game state after hint", err);
-      }
+      },
     );
   }
 
@@ -63,7 +63,7 @@ const persistenceMiddleware = (store) => (next) => (action) => {
       saveCurrentGameState(userId, serializeGameState(state.game)).catch(
         (err) => {
           console.warn("Failed to save current game state", err);
-        }
+        },
       );
     }
   }
@@ -73,7 +73,7 @@ const persistenceMiddleware = (store) => (next) => (action) => {
     saveCurrentGameState(userId, serializeGameState(state.game)).catch(
       (err) => {
         console.warn("Failed to save current game state", err);
-      }
+      },
     );
   }
 
