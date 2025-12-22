@@ -15,7 +15,7 @@ export const createAppTheme = (mode = "dark") => {
       },
       background: {
         default: isDark ? "#171717ff" : "#ffffff",
-        paper: isDark ? "#03060eff" : "#fafafa",
+        paper: isDark ? "#000000ff" : "#fafafa",
       },
       text: {
         primary: isDark ? "#ffffff" : "#000000",

@@ -52,10 +52,9 @@ function MenuView({
   leaderboardData = [],
   hasSavedGame = false,
   isDifficultyUnlocked,
-  selectedDifficulty,
-  onSelectDifficulty,
 }) {
   const [openHowToPlay, setOpenHowToPlay] = useState(false);
+  const [openDifficultyModal, setOpenDifficultyModal] = useState(false);
   const isAnonymous = user?.isAnonymous || false;
 
   const getRankIcon = (rank) => {
@@ -239,144 +238,11 @@ function MenuView({
                 width: "100%",
               }}
             >
-              <Stack spacing={2}>
-                <Typography
-                  variant="h6"
-                  sx={{
-                    textAlign: "center",
-                    color: "text.primary",
-                    fontWeight: 600,
-                  }}
-                >
-                  Select Starting Difficulty
-                </Typography>
-
-                <Stack spacing={2} sx={{ width: "100%" }}>
-                  <Box
-                    sx={{
-                      bgcolor: isDark
-                        ? "rgba(255, 255, 255, 0.05)"
-                        : "rgba(0, 0, 0, 0.05)",
-                      borderRadius: 1,
-                    }}
-                  >
-                    <Button
-                      variant={
-                        selectedDifficulty === "EASY" ? "contained" : "outlined"
-                      }
-                      onClick={() => onSelectDifficulty("EASY")}
-                      fullWidth
-                    >
-                      🟢 EASY
-                    </Button>
-                  </Box>
-
-                  <Box
-                    sx={{
-                      p: !isDifficultyUnlocked("MEDIUM") ? 1.5 : 0,
-                      bgcolor: !isDifficultyUnlocked("MEDIUM")
-                        ? isDark
-                          ? "rgba(255, 255, 255, 0.05)"
-                          : "rgba(0, 0, 0, 0.05)"
-                        : "transparent",
-                      borderRadius: 1,
-                      border: !isDifficultyUnlocked("MEDIUM")
-                        ? isDark
-                          ? "1px solid rgba(255, 255, 255, 0.1)"
-                          : "1px solid rgba(0, 0, 0, 0.2)"
-                        : "none",
-                    }}
-                  >
-                    <Button
-                      variant={
-                        selectedDifficulty === "MEDIUM"
-                          ? "contained"
-                          : "outlined"
-                      }
-                      onClick={() => onSelectDifficulty("MEDIUM")}
-                      fullWidth
-                      disabled={!isDifficultyUnlocked("MEDIUM")}
-                      startIcon={
-                        !isDifficultyUnlocked("MEDIUM") ? <Lock /> : null
-                      }
-                    >
-                      🟡 MEDIUM
-                    </Button>
-                    {!isDifficultyUnlocked("MEDIUM") && (
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          display: "block",
-                          textAlign: "center",
-                          color: isDark
-                            ? "rgba(255, 255, 255, 0.7)"
-                            : "rgba(0, 0, 0, 0.6)",
-                          mt: 1,
-                          fontStyle: "italic",
-                          px: 1,
-                        }}
-                      >
-                        Unlocks when you reach Medium difficulty for the first
-                        time
-                      </Typography>
-                    )}
-                  </Box>
-
-                  <Box
-                    sx={{
-                      p: !isDifficultyUnlocked("HARD") ? 1.5 : 0,
-                      bgcolor: !isDifficultyUnlocked("HARD")
-                        ? isDark
-                          ? "rgba(255, 255, 255, 0.05)"
-                          : "rgba(0, 0, 0, 0.05)"
-                        : "transparent",
-                      borderRadius: 1,
-                      border: !isDifficultyUnlocked("HARD")
-                        ? isDark
-                          ? "1px solid rgba(255, 255, 255, 0.1)"
-                          : "1px solid rgba(0, 0, 0, 0.2)"
-                        : "none",
-                    }}
-                  >
-                    <Button
-                      variant={
-                        selectedDifficulty === "HARD" ? "contained" : "outlined"
-                      }
-                      onClick={() => onSelectDifficulty("HARD")}
-                      fullWidth
-                      disabled={!isDifficultyUnlocked("HARD")}
-                      startIcon={
-                        !isDifficultyUnlocked("HARD") ? <Lock /> : null
-                      }
-                    >
-                      🔴 HARD
-                    </Button>
-                    {!isDifficultyUnlocked("HARD") && (
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          display: "block",
-                          textAlign: "center",
-                          color: isDark
-                            ? "rgba(255, 255, 255, 0.7)"
-                            : "rgba(0, 0, 0, 0.6)",
-                          mt: 1,
-                          fontStyle: "italic",
-                          px: 1,
-                        }}
-                      >
-                        Unlocks when you reach Hard difficulty for the first
-                        time
-                      </Typography>
-                    )}
-                  </Box>
-                </Stack>
-              </Stack>
               <Button
                 variant="contained"
                 size="large"
                 endIcon={<PlayArrow />}
-                onClick={onStartGame}
+                onClick={() => setOpenDifficultyModal(true)}
                 sx={{
                   py: 1.5,
                   fontSize: "1.1rem",
@@ -505,6 +371,142 @@ function MenuView({
               </Box>
             </Stack>
           </Stack>
+
+          {/* Difficulty Selection Modal */}
+          <Dialog
+            open={openDifficultyModal}
+            onClose={() => setOpenDifficultyModal(false)}
+            maxWidth="xs"
+            fullWidth
+            slotProps={{
+              paper: {
+                sx: {
+                  bgcolor: "background.paper",
+                  borderRadius: 2,
+                  border: isDark
+                    ? "1px solid rgba(255, 255, 255, 0.1)"
+                    : "1px solid rgba(0, 0, 0, 0.2)",
+                },
+              },
+            }}
+          >
+            <DialogTitle sx={{ textAlign: "center", fontWeight: 600 }}>
+              Select Starting Difficulty
+            </DialogTitle>
+            <DialogContent>
+              <Stack spacing={2} sx={{ pt: 1 }}>
+                <Button
+                  variant="contained"
+                  size="large"
+                  onClick={() => {
+                    setOpenDifficultyModal(false);
+                    onStartGame("EASY");
+                  }}
+                  fullWidth
+                  sx={{ py: 1.5 }}
+                >
+                  🟢 EASY
+                </Button>
+
+                <Box
+                  sx={{
+                    p: !isDifficultyUnlocked("MEDIUM") ? 1.5 : 0,
+                    bgcolor: !isDifficultyUnlocked("MEDIUM")
+                      ? isDark
+                        ? "rgba(255, 255, 255, 0.05)"
+                        : "rgba(0, 0, 0, 0.05)"
+                      : "transparent",
+                    borderRadius: 1,
+                    border: !isDifficultyUnlocked("MEDIUM")
+                      ? isDark
+                        ? "1px solid rgba(255, 255, 255, 0.1)"
+                        : "1px solid rgba(0, 0, 0, 0.2)"
+                      : "none",
+                  }}
+                >
+                  <Button
+                    variant="contained"
+                    size="large"
+                    onClick={() => {
+                      setOpenDifficultyModal(false);
+                      onStartGame("MEDIUM");
+                    }}
+                    fullWidth
+                    disabled={!isDifficultyUnlocked("MEDIUM")}
+                    startIcon={
+                      !isDifficultyUnlocked("MEDIUM") ? <Lock /> : null
+                    }
+                    sx={{ py: 1.5 }}
+                  >
+                    🟡 MEDIUM
+                  </Button>
+                  {!isDifficultyUnlocked("MEDIUM") && (
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        display: "block",
+                        textAlign: "center",
+                        color: "text.secondary",
+                        mt: 1,
+                        fontStyle: "italic",
+                        px: 1,
+                      }}
+                    >
+                      Unlocks when you reach Medium difficulty for the first
+                      time
+                    </Typography>
+                  )}
+                </Box>
+
+                <Box
+                  sx={{
+                    p: !isDifficultyUnlocked("HARD") ? 1.5 : 0,
+                    bgcolor: !isDifficultyUnlocked("HARD")
+                      ? isDark
+                        ? "rgba(255, 255, 255, 0.05)"
+                        : "rgba(0, 0, 0, 0.05)"
+                      : "transparent",
+                    borderRadius: 1,
+                    border: !isDifficultyUnlocked("HARD")
+                      ? isDark
+                        ? "1px solid rgba(255, 255, 255, 0.1)"
+                        : "1px solid rgba(0, 0, 0, 0.2)"
+                      : "none",
+                  }}
+                >
+                  <Button
+                    variant="contained"
+                    size="large"
+                    onClick={() => {
+                      setOpenDifficultyModal(false);
+                      onStartGame("HARD");
+                    }}
+                    fullWidth
+                    disabled={!isDifficultyUnlocked("HARD")}
+                    startIcon={!isDifficultyUnlocked("HARD") ? <Lock /> : null}
+                    sx={{ py: 1.5 }}
+                  >
+                    🔴 HARD
+                  </Button>
+                  {!isDifficultyUnlocked("HARD") && (
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        display: "block",
+                        textAlign: "center",
+                        color: "text.secondary",
+                        mt: 1,
+                        fontStyle: "italic",
+                        px: 1,
+                      }}
+                    >
+                      Unlocks when you reach Hard difficulty for the first time
+                    </Typography>
+                  )}
+                </Box>
+              </Stack>
+            </DialogContent>
+          </Dialog>
 
           {/* Change Username Modal */}
           <Dialog

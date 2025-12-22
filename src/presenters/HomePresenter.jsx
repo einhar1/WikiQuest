@@ -21,21 +21,22 @@ function HomePresenter({
   const [pendingName, setPendingName] = useState(user?.displayName || "");
   const [nameError, setNameError] = useState("");
   const [savingName, setSavingName] = useState(false);
-  const [selectedDifficulty, setSelectedDifficulty] = useState("EASY");
-
-  const handleStartGame = useCallback(async () => {
-    if (user?.uid) {
-      try {
-        await clearSavedGameState(user.uid);
-        onClearSavedGame?.();
-      } catch (err) {
-        console.warn("Failed to clear saved game", err);
+  const handleStartGame = useCallback(
+    async (difficulty = "EASY") => {
+      if (user?.uid) {
+        try {
+          await clearSavedGameState(user.uid);
+          onClearSavedGame?.();
+        } catch (err) {
+          console.warn("Failed to clear saved game", err);
+        }
       }
-    }
 
-    onStartGame?.({ difficulty: selectedDifficulty });
-    navigate("/game");
-  }, [onStartGame, onClearSavedGame, navigate, user?.uid, selectedDifficulty]);
+      onStartGame?.({ difficulty });
+      navigate("/game");
+    },
+    [onStartGame, onClearSavedGame, navigate, user?.uid],
+  );
 
   const isDifficultyUnlocked = useCallback(
     (difficulty) => {
@@ -47,12 +48,8 @@ function HomePresenter({
         (difficulty === "MEDIUM" && difficultyMap === "HARD")
       );
     },
-    [userStats]
+    [userStats],
   );
-
-  const handleSelectDifficulty = useCallback((difficulty) => {
-    setSelectedDifficulty(difficulty);
-  }, []);
 
   const handleResumeGame = useCallback(() => {
     navigate("/game");
@@ -119,8 +116,6 @@ function HomePresenter({
       hasSavedGame={hasSavedGame}
       leaderboardData={leaderboardData}
       isDifficultyUnlocked={isDifficultyUnlocked}
-      selectedDifficulty={selectedDifficulty}
-      onSelectDifficulty={handleSelectDifficulty}
     />
   );
 }
