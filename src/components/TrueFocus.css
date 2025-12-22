@@ -14,7 +14,7 @@
   position: relative;
   font-size: 6rem;
   font-weight: 900;
-  cursor: pointer;
+  cursor: default;
   transition:
     filter 0.3s ease,
     color 0.3s ease;
